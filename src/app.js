@@ -8,7 +8,9 @@ const app = express();              // Create an Express application
 // Middleware configuration
 app.use(express.json());            // Parse incoming JSON requests
 app.use(express.urlencoded({ extended: false }));  // Parse URL-encoded data
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:3000",                   // Allow requests from any origin
+}));
 app.use(morgan('dev'));
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);     // Enable CORS for cross-origin requests
