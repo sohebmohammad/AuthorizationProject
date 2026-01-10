@@ -9,7 +9,8 @@ const app = express();              // Create an Express application
 app.use(express.json());            // Parse incoming JSON requests
 app.use(express.urlencoded({ extended: false }));  // Parse URL-encoded data
 app.use(cors({
-    origin: "http://localhost:3000",                   // Allow requests from any origin
+    origin: "http://localhost:3000",
+    credentials: true
 }));
 app.use(morgan('dev'));
 app.use("/api/users", userRoutes);
